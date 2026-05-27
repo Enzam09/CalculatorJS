@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="calculadora.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="calc-wrapper">
+    <div class="calc-body">
+
+      <!-- Display -->
+      <div class="display">
+        <span class="display-expression" id="expression"></span>
+        <span class="display-result" id="result">0</span>
+      </div>
+
+      <!-- Botões -->
+      <div class="buttons">
+
+        <!-- Linha 1 -->
+        <button class="btn btn-func" id="btn-clear">C</button>
+        <button class="btn btn-func" id="btn-sign">+/−</button>
+        <button class="btn btn-func" id="btn-percent">%</button>
+        <button class="btn btn-op"   id="btn-div">÷</button>
+
+        <!-- Linha 2 -->
+        <button class="btn btn-num" id="btn-7">7</button>
+        <button class="btn btn-num" id="btn-8">8</button>
+        <button class="btn btn-num" id="btn-9">9</button>
+        <button class="btn btn-op"  id="btn-mul">×</button>
+
+        <!-- Linha 3 -->
+        <button class="btn btn-num" id="btn-4">4</button>
+        <button class="btn btn-num" id="btn-5">5</button>
+        <button class="btn btn-num" id="btn-6">6</button>
+        <button class="btn btn-op"  id="btn-sub">−</button>
+
+        <!-- Linha 4 -->
+        <button class="btn btn-num" id="btn-1">1</button>
+        <button class="btn btn-num" id="btn-2">2</button>
+        <button class="btn btn-num" id="btn-3">3</button>
+        <button class="btn btn-op"  id="btn-add">+</button>
+
+        <!-- Linha 5 -->
+        <button class="btn btn-num btn-zero" id="btn-0">0</button>
+        <button class="btn btn-num" id="btn-dot">,</button>
+        <button class="btn btn-eq"  id="btn-eq">=</button>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="calculadora.js"></script>
+</body>
+</html>

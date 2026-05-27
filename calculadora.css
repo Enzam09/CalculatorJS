@@ -1,0 +1,200 @@
+/* ================================================
+   CALCULADORA — Tema industrial/retro-tech
+   Fonte: Share Tech Mono (display) + Rajdhani (botões)
+   ================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page:      #0e0e10;
+  --bg-body:      #1a1a1e;
+  --bg-display:   #111114;
+  --bg-num:       #252529;
+  --bg-num-hover: #2e2e34;
+  --bg-func:      #3a3a3e;
+  --bg-func-hover:#484850;
+  --bg-op:        #c0392b;
+  --bg-op-hover:  #e74c3c;
+  --bg-eq:        #e67e22;
+  --bg-eq-hover:  #f39c12;
+
+  --text-display: #f0f0f0;
+  --text-expr:    #888;
+  --text-btn:     #f0f0f0;
+  --text-func:    #ccc;
+
+  --radius:       12px;
+  --gap:          10px;
+  --shadow:       0 20px 60px rgba(0,0,0,0.7);
+}
+
+/* ---- Página ---- */
+body {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.03) 39px,
+      rgba(255,255,255,0.03) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.03) 39px,
+      rgba(255,255,255,0.03) 40px
+    );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* ---- Wrapper / corpo ---- */
+.calc-wrapper {
+  perspective: 800px;
+}
+
+.calc-body {
+  width: 320px;
+  background: var(--bg-body);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+/* ---- Display ---- */
+.display {
+  background: var(--bg-display);
+  border-radius: var(--radius);
+  padding: 18px 20px 14px;
+  margin-bottom: 18px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 4px;
+  border: 1px solid rgba(255,255,255,0.05);
+  overflow: hidden;
+}
+
+.display-expression {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: var(--text-expr);
+  min-height: 18px;
+  letter-spacing: 0.05em;
+  word-break: break-all;
+  text-align: right;
+}
+
+.display-result {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 42px;
+  color: var(--text-display);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  word-break: break-all;
+  text-align: right;
+  transition: font-size 0.15s ease;
+}
+
+/* Reduz fonte quando número é longo */
+.display-result.shrink  { font-size: 28px; }
+.display-result.shrink2 { font-size: 20px; }
+
+/* ---- Grid de botões ---- */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+/* ---- Botão base ---- */
+.btn {
+  height: 64px;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-btn);
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.02em;
+}
+
+/* Efeito de brilho no hover */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.btn:hover::after { opacity: 1; }
+
+.btn:active {
+  transform: scale(0.94);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* ---- Variantes ---- */
+.btn-num {
+  background: var(--bg-num);
+}
+.btn-num:hover { background: var(--bg-num-hover); }
+
+.btn-func {
+  background: var(--bg-func);
+  color: var(--text-func);
+  font-size: 18px;
+}
+.btn-func:hover { background: var(--bg-func-hover); }
+
+.btn-op {
+  background: var(--bg-op);
+  font-size: 26px;
+  font-weight: 700;
+}
+.btn-op:hover  { background: var(--bg-op-hover); }
+.btn-op.active {
+  background: #f0f0f0;
+  color: var(--bg-op);
+}
+
+.btn-eq {
+  background: var(--bg-eq);
+  font-size: 26px;
+  font-weight: 700;
+}
+.btn-eq:hover { background: var(--bg-eq-hover); }
+
+/* Botão 0 ocupa 2 colunas */
+.btn-zero {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 24px;
+}
+
+/* ---- Responsivo ---- */
+@media (max-width: 360px) {
+  .calc-body { width: 290px; padding: 14px; }
+  .btn       { height: 56px; font-size: 19px; }
+  .display-result { font-size: 36px; }
+}
